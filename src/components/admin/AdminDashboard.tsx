@@ -16,10 +16,10 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { useLMS } from '../store/LMSContext';
-import { CourseStatus, User } from '../types/lms';
-import { BrandMark } from './BrandMark';
-import { formatMinutes, getEnrollmentStats, getInitials } from '../utils/formatters';
+import { useLMS } from '../../store/LMSContext';
+import { CourseStatus, User } from '../../types/lms';
+import { BrandMark } from '../shared/BrandMark';
+import { formatMinutes, getEnrollmentStats, getInitials } from '../../utils/formatters';
 
 type AdminTab =
   | 'cohorts'

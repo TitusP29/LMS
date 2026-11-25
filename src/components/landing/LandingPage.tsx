@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight, BookOpen, CheckSquare, Clock, FileText, ShieldCheck } from 'lucide-react';
-import { useLMS } from '../store/LMSContext';
-import { BrandMark } from './BrandMark';
+import { useLMS } from '../../store/LMSContext';
+import { BrandMark } from '../shared/BrandMark';
 import { LandingHeroCarousel } from './LandingHeroCarousel';
-import { formatMinutes, getModuleTotalMinutes } from '../utils/formatters';
+import { formatMinutes, getModuleTotalMinutes } from '../../utils/formatters';
 
 export const LandingPage: React.FC = () => {
   const { state, currentUser, navigate } = useLMS();

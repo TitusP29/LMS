@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Check, Eye, FileText, Pencil, Search } from 'lucide-react';
-import { useLMS } from '../store/LMSContext';
+import { useLMS } from '../../store/LMSContext';
 
 interface ChapterNotesEditorProps {
   moduleId: string;

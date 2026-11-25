@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { HERO_SLIDES } from '../data/seedData';
-import { GlassDashboardPreview } from './GlassDashboardPreview';
+import { HERO_SLIDES } from '../../data/seedData';
+import { GlassDashboardPreview } from '../shared/GlassDashboardPreview';
 
 interface LandingHeroCarouselProps {
   onGetStarted: () => void;

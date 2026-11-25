@@ -13,9 +13,9 @@ import {
   ShieldCheck,
   Trophy,
 } from 'lucide-react';
-import { useLMS } from '../store/LMSContext';
-import { MODULE_THUMBNAILS } from '../data/seedData';
-import { formatMinutes, formatMinutesLong, getEnrollmentStats } from '../utils/formatters';
+import { useLMS } from '../../store/LMSContext';
+import { MODULE_THUMBNAILS } from '../../data/seedData';
+import { formatMinutes, formatMinutesLong, getEnrollmentStats } from '../../utils/formatters';
 
 export const LearnerHome: React.FC = () => {
   const { state, currentUser, navigate, addScheduledSession } = useLMS();

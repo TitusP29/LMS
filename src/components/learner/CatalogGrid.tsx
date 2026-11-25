@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, CheckCircle2, Clock, Layers, Search } from 'lucide-react';
-import { useLMS } from '../store/LMSContext';
-import { formatMinutesLong, getModuleTotalMinutes } from '../utils/formatters';
+import { useLMS } from '../../store/LMSContext';
+import { formatMinutesLong, getModuleTotalMinutes } from '../../utils/formatters';
 
 export const CatalogGrid: React.FC = () => {
   const { state, currentUser, enrollInModule, navigate } = useLMS();

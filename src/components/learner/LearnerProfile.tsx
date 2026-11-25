@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { Award, CheckCircle2, Clock, Flame, ShieldCheck, Trophy } from 'lucide-react';
-import { useLMS } from '../store/LMSContext';
-import { Certificate } from '../types/lms';
-import { formatMinutes, getInitials } from '../utils/formatters';
-import { CertificateModal } from './CertificateModal';
+import { useLMS } from '../../store/LMSContext';
+import { Certificate } from '../../types/lms';
+import { formatMinutes, getInitials } from '../../utils/formatters';
+import { CertificateModal } from '../study/CertificateModal';
 
 export const LearnerProfile: React.FC = () => {
   const { state, currentUser, updateProfile } = useLMS();

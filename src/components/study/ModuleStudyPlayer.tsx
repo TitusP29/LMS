@@ -27,14 +27,14 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { useLMS } from '../store/LMSContext';
-import { Certificate } from '../types/lms';
+import { useLMS } from '../../store/LMSContext';
+import { Certificate } from '../../types/lms';
 import {
   formatMinutes,
   formatMinutesLong,
   getEnrollmentStats,
   triggerTextDownload,
-} from '../utils/formatters';
+} from '../../utils/formatters';
 import { ChapterNotesEditor } from './ChapterNotesEditor';
 import { ModuleQuizEngine } from './ModuleQuizEngine';
 import { CertificateModal } from './CertificateModal';

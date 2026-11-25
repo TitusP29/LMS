@@ -1,16 +1,16 @@
 import React, { useEffect } from 'react';
 import { LMSProvider, useLMS } from './store/LMSContext';
-import { LandingPage } from './components/LandingPage';
-import { AuthFlow } from './components/AuthFlow';
-import { TopSearchHeader } from './components/TopSearchHeader';
-import { LearnerHome } from './components/LearnerHome';
-import { CatalogGrid } from './components/CatalogGrid';
-import { MyLearningView } from './components/MyLearningView';
-import { ModuleStudyPlayer } from './components/ModuleStudyPlayer';
-import { PrivateNotesIndex } from './components/ChapterNotesEditor';
-import { CertificatesGallery } from './components/CertificateModal';
-import { LearnerProfile } from './components/LearnerProfile';
-import { AdminDashboard } from './components/AdminDashboard';
+import { LandingPage } from './components/landing/LandingPage';
+import { AuthFlow } from './components/auth/AuthFlow';
+import { TopSearchHeader } from './components/layout/TopSearchHeader';
+import { LearnerHome } from './components/learner/LearnerHome';
+import { CatalogGrid } from './components/learner/CatalogGrid';
+import { MyLearningView } from './components/learner/MyLearningView';
+import { ModuleStudyPlayer } from './components/study/ModuleStudyPlayer';
+import { PrivateNotesIndex } from './components/study/ChapterNotesEditor';
+import { CertificatesGallery } from './components/study/CertificateModal';
+import { LearnerProfile } from './components/learner/LearnerProfile';
+import { AdminDashboard } from './components/admin/AdminDashboard';
 
 const AppRouter: React.FC = () => {
   const { route, currentUser, navigate } = useLMS();

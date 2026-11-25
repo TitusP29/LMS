@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Award, Download, Printer, X } from 'lucide-react';
-import { Certificate } from '../types/lms';
-import { useLMS } from '../store/LMSContext';
-import { BrandMark } from './BrandMark';
+import { Certificate } from '../../types/lms';
+import { useLMS } from '../../store/LMSContext';
+import { BrandMark } from '../shared/BrandMark';
 
 interface CertificateModalProps {
   certificate: Certificate;

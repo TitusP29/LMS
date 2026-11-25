@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Shield, User as UserIcon } from 'lucide-react';
-import { useLMS } from '../store/LMSContext';
-import { UserRole } from '../types/lms';
-import { BrandMark } from './BrandMark';
+import { useLMS } from '../../store/LMSContext';
+import { UserRole } from '../../types/lms';
+import { BrandMark } from '../shared/BrandMark';
 
 interface AuthFlowProps {
   mode: 'signup' | 'signin';

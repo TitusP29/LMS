@@ -19,9 +19,9 @@ import {
   User as UserIcon,
   X,
 } from 'lucide-react';
-import { useLMS } from '../store/LMSContext';
-import { BrandMark } from './BrandMark';
-import { getInitials } from '../utils/formatters';
+import { useLMS } from '../../store/LMSContext';
+import { BrandMark } from '../shared/BrandMark';
+import { getInitials } from '../../utils/formatters';
 
 export const TopSearchHeader: React.FC = () => {
   const {

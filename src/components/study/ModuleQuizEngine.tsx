@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Award, CheckCircle2, Lock, RotateCcw, XCircle } from 'lucide-react';
-import { Module, QuizAttempt } from '../types/lms';
-import { useLMS } from '../store/LMSContext';
+import { Module, QuizAttempt } from '../../types/lms';
+import { useLMS } from '../../store/LMSContext';
 
 interface ModuleQuizEngineProps {
   module: Module;

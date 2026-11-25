@@ -1,0 +1,88 @@
+# INTERGRID IT LMS — Project Progress
+
+**Last Updated:** 2026-11-25  
+**Updated By:** Meshack
+
+---
+
+## Project Status: 🟡 In Progress
+
+---
+
+## Sprint 1 — Foundation & Frontend Restructuring
+
+### ✅ Completed
+
+| Task | Developer | Date | Notes |
+|------|-----------|------|-------|
+| Import and validate AI Studio frontend | Meshack | 2026-11-25 | All components load, TypeScript baseline established |
+| Create `.agents/rules/project-rules.md` | Meshack | 2026-11-25 | Project conventions, naming, git discipline |
+| Create `docs/Architecture.md` | Meshack | 2026-11-25 | Full system architecture documented |
+| Create `docs/Implementation.md` | Meshack | 2026-11-25 | Dev setup, standards, component templates |
+| Create `docs/Progress.md` | Meshack | 2026-11-25 | This file |
+| Create `docs/developers/Meshack.md` | Meshack | 2026-11-25 | Developer log and task tracking |
+| Create developer profiles (`Jude.md`, `Titus.md`, `Kagiso.md`) | Team / Meshack | 2026-11-25 | Role definitions, boundaries, and Sprint 2 task plans |
+| Scaffold `Security.md`, `Database.md`, `API.md`, `Deployment.md`, `Docker.md` | Team / Meshack | 2026-11-25 | Approved full-stack architecture documentation |
+| Update `.agents/rules/project-rules.md` & `docs/Architecture.md` | Team / Meshack | 2026-11-25 | Added 4-developer team matrix and role boundaries |
+| Feature-based component restructuring | Meshack | 2026-11-25 | Flat components/ → feature subfolders |
+| Update all import paths post-restructure | Meshack | 2026-11-25 | App.tsx and all inter-component imports |
+| TypeScript check passes (`tsc --noEmit`) | Meshack | 2026-11-25 | Zero errors |
+| Production build passes (`vite build`) | Meshack | 2026-11-25 | Build succeeds |
+
+### 🔲 Pending
+
+| Task | Developer | Priority | Notes |
+|------|-----------|----------|-------|
+| Add `src/hooks/` custom hooks (extract from components) | Meshack | Medium | `useEnrollmentStats`, `useModuleProgress` |
+| Add Vitest + React Testing Library setup | Meshack | Medium | Unit tests for `src/utils/formatters.ts` |
+| Code-split heavy routes (lazy loading) | Meshack | Low | `AdminDashboard`, `ModuleStudyPlayer` |
+| MongoDB connection & core Mongoose schemas (`TASK-DB-001`) | Titus | High | Align with `src/types/lms.ts` & `docs/Database.md` |
+| Database indexes & relationships (`TASK-DB-002`) | Titus | High | Coordinate interfaces with Jude |
+| Controlled seed & migration scripts (`TASK-DB-003`) | Titus | Medium | Idempotent migrations + verification |
+| Express bootstrap & security middleware (`TASK-BE-001`) | Jude | High | Helmet, CORS, rate limiting, `/api/health` |
+| Supabase JWT verification & RBAC (`TASK-BE-002`) | Jude | High | Supabase Auth owns credentials (no bcrypt) |
+| Zod validation & core LMS API endpoints (`TASK-BE-003`) | Jude | High | Controllers + services + Mongoose models |
+| Backend automated test suite (`TASK-BE-004`) | Jude | Medium | Middleware, RBAC, validation, services |
+| Docker containerisation & verification (`TASK-OPS-001`) | Kagiso | Medium | `Dockerfile`, `.dockerignore`, local parity |
+| GitHub Actions CI pipeline (`TASK-OPS-002`) | Kagiso | Medium | `tsc --noEmit`, build, tests, Docker check |
+| Vercel & Render deployment configuration (`TASK-OPS-003`) | Kagiso | Medium | SPA rewrites, env matrix, deploy smoke check |
+
+---
+
+## Outstanding Issues
+
+- **No frontend unit/component test runner configured:** `package.json` currently defines `lint` (`tsc --noEmit`) and `build` (`vite build`), with no `test` script or Vitest setup yet.
+- **Vite 8 native config warning:** `vite.config.ts` uses `__dirname`, which triggers a Vite 8 warning regarding future `configLoader: 'native'` defaults.
+- **Bundle chunk size warning:** Production build outputs `dist/assets/index-DgBEc8fM.js` at `607.39 kB` (above Vite's 500 kB chunk warning threshold); route-level code splitting is pending.
+
+---
+
+## Architectural Decisions Log
+
+| Date | Decision | Rationale | Author |
+|------|----------|-----------|--------|
+| 2026-11-25 | Feature-based `src/components/` subdirectory structure | Improves discoverability and enforces separation of concerns at scale | Meshack |
+| 2026-11-25 | Custom SPA router preserved (no React Router added) | Maintains approved architecture; minimal dependency footprint | Meshack |
+| 2026-11-25 | React Context preserved for state management | Appropriate for single-user SPA; no backend yet | Meshack |
+
+---
+
+## Component Inventory
+
+| Component | Feature Group | Status | Lines |
+|-----------|--------------|--------|-------|
+| `BrandMark.tsx` | shared | ✅ Stable | 30 |
+| `GlassDashboardPreview.tsx` | shared | ✅ Stable | 167 |
+| `LandingPage.tsx` | landing | ✅ Stable | 362 |
+| `LandingHeroCarousel.tsx` | landing | ✅ Stable | 158 |
+| `AuthFlow.tsx` | auth | ✅ Stable | 276 |
+| `TopSearchHeader.tsx` | layout | ✅ Stable | 884 |
+| `LearnerHome.tsx` | learner | ✅ Stable | 797 |
+| `LearnerProfile.tsx` | learner | ✅ Stable | 353 |
+| `CatalogGrid.tsx` | learner | ✅ Stable | 189 |
+| `MyLearningView.tsx` | learner | ✅ Stable | 225 |
+| `ModuleStudyPlayer.tsx` | study | ✅ Stable | 1501 |
+| `ModuleQuizEngine.tsx` | study | ✅ Stable | 258 |
+| `ChapterNotesEditor.tsx` | study | ✅ Stable | 264 |
+| `CertificateModal.tsx` | study | ✅ Stable | 207 |
+| `AdminDashboard.tsx` | admin | ✅ Stable | 1505 |

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Award, BookOpen, CheckCircle2, Clock, Pause, Play } from 'lucide-react';
-import { DEFAULT_AVATAR_URL } from '../data/seedData';
+import { DEFAULT_AVATAR_URL } from '../../data/seedData';
 
 const PREVIEW_CHAPTERS = [
   {
