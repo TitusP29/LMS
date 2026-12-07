@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Shield, User as UserIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Lock } from 'lucide-react';
 import { useLMS } from '../../store/LMSContext';
-import { UserRole } from '../../types/lms';
 import { BrandMark } from '../shared/BrandMark';
 
 interface AuthFlowProps {
@@ -15,7 +14,6 @@ export const AuthFlow: React.FC<AuthFlowProps> = ({ mode }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState<UserRole>('learner');
 
   // Banners & errors
   const [error, setError] = useState('');
@@ -27,7 +25,7 @@ export const AuthFlow: React.FC<AuthFlowProps> = ({ mode }) => {
   const handleSignUpSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    const res = signUp({ name, email, password, role });
+    const res = signUp({ name, email, password, role: 'learner' });
     if (!res.ok) {
       setError(res.error || 'Unable to create account.');
       return;
@@ -46,14 +44,6 @@ export const AuthFlow: React.FC<AuthFlowProps> = ({ mode }) => {
       return;
     }
     navigate(res.user.role === 'admin' ? '/admin' : '/dashboard');
-  };
-
-  const handleQuickDemo = (demoEmail: string, demoPassword: string) => {
-    setError('');
-    const res = signIn(demoEmail, demoPassword);
-    if (res.ok && res.user) {
-      navigate(res.user.role === 'admin' ? '/admin' : '/dashboard');
-    }
   };
 
   return (
@@ -119,8 +109,8 @@ export const AuthFlow: React.FC<AuthFlowProps> = ({ mode }) => {
               </h1>
               <p className="mt-1.5 text-[14px] text-[#71717A]">
                 {mode === 'signup'
-                  ? 'Register as a Learner or Admin to explore the curriculum and management tools.'
-                  : 'Enter your credentials to enter your personalized learning or admin workspace.'}
+                  ? 'Register to access the Intergrid IT curriculum and learning workspace.'
+                  : 'Enter your credentials to access your personalized learning or admin workspace.'}
               </p>
             </div>
 
@@ -178,38 +168,6 @@ export const AuthFlow: React.FC<AuthFlowProps> = ({ mode }) => {
                   />
                 </div>
 
-                <div>
-                  <span className="block text-[13px] font-medium text-[#09090B] mb-1.5">
-                    Account Role (Demo Toggle)
-                  </span>
-                  <div className="grid grid-cols-2 gap-2 p-1 bg-[#F4F4F5] rounded-[8px] border border-[#E4E4E7]">
-                    <button
-                      type="button"
-                      onClick={() => setRole('learner')}
-                      className={`py-2 px-3 rounded-[6px] text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors ${
-                        role === 'learner'
-                          ? 'bg-[#09090B] text-white'
-                          : 'text-[#71717A] hover:text-[#09090B]'
-                      }`}
-                    >
-                      <UserIcon className="w-3.5 h-3.5" strokeWidth={1.5} />
-                      <span>Learner</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRole('admin')}
-                      className={`py-2 px-3 rounded-[6px] text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors ${
-                        role === 'admin'
-                          ? 'bg-[#09090B] text-white'
-                          : 'text-[#71717A] hover:text-[#09090B]'
-                      }`}
-                    >
-                      <Shield className="w-3.5 h-3.5" strokeWidth={1.5} />
-                      <span>Admin</span>
-                    </button>
-                  </div>
-                </div>
-
                 <button
                   type="submit"
                   className="w-full mt-2 py-2.5 px-4 rounded-[6px] bg-[#09090B] hover:bg-[#18181B] text-white text-[14px] font-medium inline-flex items-center justify-center gap-2 transition-colors"
@@ -229,7 +187,7 @@ export const AuthFlow: React.FC<AuthFlowProps> = ({ mode }) => {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="maya.lin@intergrid.it"
+                    placeholder="name@company.com"
                     className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[14px] text-[#09090B] focus:outline-none focus:border-[#09090B]"
                   />
                 </div>
@@ -256,36 +214,6 @@ export const AuthFlow: React.FC<AuthFlowProps> = ({ mode }) => {
                   <span>Sign In</span>
                 </button>
               </form>
-            )}
-
-            {mode === 'signin' && (
-              <div className="mt-7 pt-6 border-t border-[#E4E4E7]">
-                <div className="text-[12px] font-medium text-[#71717A] mb-3">
-                  Instant Demo Accounts
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleQuickDemo('maya.lin@intergrid.it', 'password123')}
-                    className="p-3 rounded-[6px] border border-[#E4E4E7] bg-[#FAFAFA] hover:border-[#09090B] text-left transition-colors"
-                  >
-                    <div className="text-[13px] font-semibold text-[#09090B]">Maya Lin</div>
-                    <div className="text-[11px] text-[#71717A] mt-0.5">
-                      Learner Workspace
-                    </div>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleQuickDemo('admin@intergrid.it', 'admin123')}
-                    className="p-3 rounded-[6px] border border-[#E4E4E7] bg-[#FAFAFA] hover:border-[#09090B] text-left transition-colors"
-                  >
-                    <div className="text-[13px] font-semibold text-[#09090B]">Claire Sterling</div>
-                    <div className="text-[11px] text-[#71717A] mt-0.5">
-                      Admin Console
-                    </div>
-                  </button>
-                </div>
-              </div>
             )}
           </div>
         </div>

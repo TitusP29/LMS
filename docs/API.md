@@ -1,9 +1,9 @@
 # INTERGRID IT LMS — API Specification
 
-**Version:** 1.0.0  
-**Date:** 2026-11-25  
+**Version:** 1.1.0  
+**Date:** 2026-11-30  
 **Owner:** Jude (Backend Engineer)  
-**Status:** Architecture Approved — Express API Implementation Pending
+**Status:** Implemented — Express API, Zod Validation, Supabase JWT Auth & RBAC
 
 ---
 
@@ -20,20 +20,20 @@ Route → Middleware (Auth / RBAC / Zod Validation) → Controller → Service �
 
 ---
 
-## 2. Planned Endpoint Groups
+## 2. Implemented Endpoint Groups
 
 | Domain | Base Path | Auth / Role | Core Operations |
 |--------|-----------|-------------|-----------------|
-| Health | `/api/health` | Public | Liveness & DB connectivity check |
-| Profile / Auth Sync | `/api/me` | Authenticated | Fetch/update current user profile (`weeklyGoalHours`, `autoAdvanceChapters`, etc.) |
-| Modules | `/api/modules` | Auth / Admin for writes | List published modules, fetch module details, admin status & study material updates |
-| Enrollments | `/api/enrollments` | Authenticated | Enroll in module, mark chapter complete, log study time, update last accessed chapter |
-| Notes | `/api/notes` | Authenticated | List and upsert private chapter notes |
-| Quizzes | `/api/modules/:id/quiz-attempts` | Authenticated | Submit quiz answers, calculate score, unlock certificate on completion |
-| Certificates | `/api/certificates` | Auth / Admin for manual issue | List earned certificates, manual issuance, template management |
-| Support / FAQs | `/api/faqs` | Auth / Admin to publish | Submit learner question, admin answer & publish |
-| Schedule & Notifications | `/api/sessions`, `/api/notifications` | Authenticated | Manage scheduled study sessions, mark notifications read |
-| Admin Cohort Actions | `/api/admin/*` | `admin` role only | Enroll student into cohort/module, admin analytics |
+| Health | `/api/health` | Public | `GET /` — Liveness & MongoDB ping check |
+| Profile / Auth Sync | `/api/me` | Authenticated | `GET /` (find/create user), `PATCH /` (`weeklyGoalHours`, `autoAdvanceChapters`, etc.) |
+| Modules | `/api/modules` | Public list / Auth detail / Admin write | `GET /` (paginated, filtered), `GET /:id`, `PATCH /:id/status` (admin) |
+| Enrollments | `/api/enrollments` | Authenticated | `GET /`, `POST /`, `PATCH /:id/complete-chapter`, `PATCH /:id/study-time`, `PATCH /:id/last-chapter` |
+| Notes | `/api/notes` | Authenticated | `GET /`, `PUT /` (upsert private chapter notes) |
+| Quizzes | `/api/modules/:id/quiz-attempts` | Authenticated | `GET /`, `POST /` (submit answers, score, auto-issue certificate on pass) |
+| Certificates | `/api/certificates` | Auth / Admin for manual issue & templates | `GET /`, `POST /` (admin), `GET /templates` (admin), `POST /templates` (admin) |
+| Support / FAQs | `/api/faqs` | Auth / Admin to publish | `GET /`, `POST /`, `PATCH /:id/answer` (admin) |
+| Schedule & Notifications | `/api/sessions`, `/api/notifications` | Authenticated | `GET/POST/DELETE /api/sessions`, `GET /api/notifications`, `PATCH /read-all`, `PATCH /:id/read` |
+| Admin Cohort Actions | `/api/admin/*` | `admin` role only | `GET /analytics`, `GET /cohorts`, `POST /enroll-student` |
 
 ---
 

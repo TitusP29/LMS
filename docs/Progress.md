@@ -28,6 +28,11 @@
 | Update all import paths post-restructure | Meshack | 2026-11-25 | App.tsx and all inter-component imports |
 | TypeScript check passes (`tsc --noEmit`) | Meshack | 2026-11-25 | Zero errors |
 | Production build passes (`vite build`) | Meshack | 2026-11-25 | Build succeeds |
+| Express bootstrap & security middleware (`TASK-BE-001`) | Jude | 2026-11-30 | Helmet, CORS, rate limiting, `/api/health`, centralized error handler |
+| Supabase JWT verification & RBAC (`TASK-BE-002`) | Jude | 2026-11-30 | `requireAuth` & `requireRole` via Supabase Auth (no bcrypt) |
+| Zod validation & core LMS API endpoints (`TASK-BE-003`) | Jude | 2026-11-30 | Controllers, services, schemas & routes aligned with Mongoose models |
+| Backend automated test suite (`TASK-BE-004`) | Jude | 2026-11-30 | 5 Vitest suites / 43 tests passing (`npm run test:backend`) |
+| Remove frontend demo `SEED_STATE` (`seedData.ts`) | Jude | 2026-11-30 | Moved UI constants to `src/data/uiConstants.ts`, cleared demo seed state |
 
 ### 🔲 Pending
 
@@ -39,10 +44,6 @@
 | MongoDB connection & core Mongoose schemas (`TASK-DB-001`) | Titus | High | Align with `src/types/lms.ts` & `docs/Database.md` |
 | Database indexes & relationships (`TASK-DB-002`) | Titus | High | Coordinate interfaces with Jude |
 | Controlled seed & migration scripts (`TASK-DB-003`) | Titus | Medium | Idempotent migrations + verification |
-| Express bootstrap & security middleware (`TASK-BE-001`) | Jude | High | Helmet, CORS, rate limiting, `/api/health` |
-| Supabase JWT verification & RBAC (`TASK-BE-002`) | Jude | High | Supabase Auth owns credentials (no bcrypt) |
-| Zod validation & core LMS API endpoints (`TASK-BE-003`) | Jude | High | Controllers + services + Mongoose models |
-| Backend automated test suite (`TASK-BE-004`) | Jude | Medium | Middleware, RBAC, validation, services |
 | Docker containerisation & verification (`TASK-OPS-001`) | Kagiso | Medium | `Dockerfile`, `.dockerignore`, local parity |
 | GitHub Actions CI pipeline (`TASK-OPS-002`) | Kagiso | Medium | `tsc --noEmit`, build, tests, Docker check |
 | Vercel & Render deployment configuration (`TASK-OPS-003`) | Kagiso | Medium | SPA rewrites, env matrix, deploy smoke check |

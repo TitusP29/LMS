@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { HERO_SLIDES } from '../../data/seedData';
+import { HERO_SLIDES } from '../../data/uiConstants';
 import { GlassDashboardPreview } from '../shared/GlassDashboardPreview';
 
 interface LandingHeroCarouselProps {
