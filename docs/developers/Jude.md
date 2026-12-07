@@ -39,23 +39,23 @@
 
 ## Task Log
 
-### Sprint 2 — Backend API & Auth Integration (Planned)
+### Sprint 2 — Backend API & Auth Integration (Completed)
 
-#### 🔲 TASK-BE-001 — Express Server Bootstrap & Security Middleware
-**Status:** Pending  
-**Scope:** Initialize structured Express backend entry point, health check endpoint, Helmet, CORS, rate limiting, and centralized error handler.
+#### ✅ TASK-BE-001 — Express Server Bootstrap & Security Middleware
+**Status:** Completed (2026-11-30)  
+**Scope:** Initialized structured Express backend (`backend/server.ts`), `/api/health` endpoint, Helmet, CORS allowlist, global & mutation rate limiters (`backend/middleware/rateLimiters.ts`), and centralized error handler (`backend/middleware/errorHandler.ts`).
 
-#### 🔲 TASK-BE-002 — Supabase JWT Verification & RBAC Middleware
-**Status:** Pending  
-**Scope:** Implement JWT verification middleware using Supabase Auth keys/JWKS and role guard middleware (`learner`, `admin`).
+#### ✅ TASK-BE-002 — Supabase JWT Verification & RBAC Middleware
+**Status:** Completed (2026-11-30)  
+**Scope:** Implemented `requireAuth` (Supabase `auth.getUser(token)` verification) and `requireRole` (`learner`, `admin`) middleware in `backend/middleware/auth.ts`.
 
-#### 🔲 TASK-BE-003 — Zod Request Validation & Core LMS API Endpoints
-**Status:** Pending  
-**Scope:** Implement controllers, services, and Zod schemas for modules, enrollments, chapter progress, notes, quizzes, certificates, FAQs, and admin actions, coordinated with Titus's Mongoose models.
+#### ✅ TASK-BE-003 — Zod Request Validation & Core LMS API Endpoints
+**Status:** Completed (2026-11-30)  
+**Scope:** Implemented `validate` middleware, Zod schemas (`backend/schemas/lms.schemas.ts`), services, controllers, and routes for `/api/me`, `/api/modules`, `/api/enrollments`, `/api/notes`, `/api/modules/:id/quiz-attempts`, `/api/certificates`, `/api/faqs`, `/api/sessions`, `/api/notifications`, and `/api/admin/*`, aligned with Titus's Mongoose models.
 
-#### 🔲 TASK-BE-004 — Backend Automated Test Suite
-**Status:** Pending  
-**Scope:** Add integration and unit tests covering auth verification, RBAC, Zod validation, and core LMS service flows.
+#### ✅ TASK-BE-004 — Backend Automated Test Suite
+**Status:** Completed (2026-11-30)  
+**Scope:** Added Vitest + Supertest unit and integration tests in `backend/tests/` (`auth.test.ts`, `errorHandler.test.ts`, `validate.test.ts`, `schemas.test.ts`, `routes.test.ts`) — 43/43 tests passing.
 
 ---
 

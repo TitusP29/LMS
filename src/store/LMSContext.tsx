@@ -14,9 +14,26 @@ import {
   User,
   UserRole,
 } from '../types/lms';
-import { DEFAULT_AVATAR_URL, SEED_STATE } from '../data/seedData';
+import { DEFAULT_AVATAR_URL } from '../data/uiConstants';
 
+// NOTE: SEED_STATE (demo data) has been removed — state is now served by the backend API.
 const STORAGE_KEY = 'intergrid_lms_state_v1';
+
+/** Empty initial state — populated via backend API calls on login */
+const EMPTY_STATE: LMSState = {
+  currentUserId: null,
+  users: [],
+  modules: [],
+  enrollments: [],
+  notes: [],
+  quizAttempts: [],
+  certificates: [],
+  certificateTemplates: [],
+  cohorts: [],
+  faqs: [],
+  scheduledSessions: [],
+  notifications: [],
+};
 
 interface LMSContextValue {
   state: LMSState;
@@ -90,6 +107,8 @@ interface LMSContextValue {
 const LMSContext = createContext<LMSContextValue | null>(null);
 
 function loadInitialState(): LMSState {
+  // localStorage is kept for session resilience (page refresh, offline)
+  // but no longer pre-populated with demo data.
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -99,9 +118,9 @@ function loadInitialState(): LMSState {
       }
     }
   } catch {
-    // Fallback to seed state
+    // Ignore parse errors
   }
-  return SEED_STATE;
+  return EMPTY_STATE;
 }
 
 export const LMSProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

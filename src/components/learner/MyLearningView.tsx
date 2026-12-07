@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Award, BookOpen, CheckCircle2, Clock, Search } from 'lucide-react';
 import { useLMS } from '../../store/LMSContext';
-import { MODULE_THUMBNAILS } from '../../data/seedData';
+import { MODULE_THUMBNAILS } from '../../data/uiConstants';
 import { formatMinutes, getEnrollmentStats } from '../../utils/formatters';
 
 export const MyLearningView: React.FC = () => {

@@ -14,7 +14,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import { useLMS } from '../../store/LMSContext';
-import { MODULE_THUMBNAILS } from '../../data/seedData';
+import { MODULE_THUMBNAILS } from '../../data/uiConstants';
 import { formatMinutes, formatMinutesLong, getEnrollmentStats } from '../../utils/formatters';
 
 export const LearnerHome: React.FC = () => {

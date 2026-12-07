@@ -1,9 +1,9 @@
 # INTERGRID IT LMS — Security Architecture
 
-**Version:** 1.0.0  
-**Date:** 2026-11-25  
+**Version:** 1.1.0  
+**Date:** 2026-11-30  
 **Owners:** Jude (Backend Security & Auth Verification), Kagiso (Secrets & Deployment Security)  
-**Status:** Architecture Approved — Backend Security Implementation Pending
+**Status:** Backend Security Controls Implemented (`backend/middleware/auth.ts`, `rateLimiters.ts`, `errorHandler.ts`)
 
 ---
 
