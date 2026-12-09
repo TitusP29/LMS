@@ -34,12 +34,12 @@
 | Styling | Tailwind CSS | 4.x (Implemented) |
 | Icons | Lucide React | 0.546+ (Implemented) |
 | Animation | Motion | 12.x (Implemented) |
-| AI Integration | @google/genai | 2.x |
-| Backend API | Express + Zod + Security Middleware | Planned (Jude) — see `docs/API.md` |
-| Authentication | Supabase Auth (JWT verification) | Planned (Jude) — see `docs/Security.md` |
-| Database | MongoDB Atlas + Mongoose | Planned (Titus) — see `docs/Database.md` |
-| DevOps & Hosting | Docker, Vercel (FE), Render (BE), GitHub Actions | Planned (Kagiso) — see `docs/Deployment.md` & `docs/Docker.md` |
-| Package Manager | pnpm (preferred) / npm | Active |
+| AI Integration | @google/genai | 2.x (Dependency installed; not yet wired) |
+| Backend API | Express + Zod + Security Middleware | Implemented (`backend/`) — see `docs/API.md` |
+| Authentication | Supabase Auth (JWT verification) | Implemented on Backend (`backend/middleware/auth.ts`); Frontend wiring pending |
+| Database | MongoDB Atlas + Mongoose | Implemented (`backend/models/`) — see `docs/Database.md` & `docs/erd.md` |
+| DevOps & Hosting | Vercel (FE), Render (BE), MongoDB Atlas, Intergrid DNS | Architecture Approved — see `docs/Deployment.md` |
+| Package Manager | npm / pnpm | Active |
 
 ---
 

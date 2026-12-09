@@ -1,7 +1,7 @@
 # INTERGRID IT LMS — Project Progress
 
-**Last Updated:** 2026-11-25  
-**Updated By:** Meshack
+**Last Updated:** 2026-12-09  
+**Updated By:** Jude
 
 ---
 
@@ -33,20 +33,21 @@
 | Zod validation & core LMS API endpoints (`TASK-BE-003`) | Jude | 2026-11-30 | Controllers, services, schemas & routes aligned with Mongoose models |
 | Backend automated test suite (`TASK-BE-004`) | Jude | 2026-11-30 | 5 Vitest suites / 43 tests passing (`npm run test:backend`) |
 | Remove frontend demo `SEED_STATE` (`seedData.ts`) | Jude | 2026-11-30 | Moved UI constants to `src/data/uiConstants.ts`, cleared demo seed state |
+| MongoDB connection & core Mongoose schemas (`TASK-DB-001`, `TASK-DB-002`) | Titus | 2026-12-09 | `backend/config/db.ts`, 11 models in `backend/models/`, `ensureIndexes.ts` |
+| Architecture, DB, Security, Testing & Deployment Review | Jude | 2026-12-09 | Created `architecture-review.md`, `client-requirements-analysis.md`, `erd.md`, `database-*.md`, `testing.md`, `infrastructure.md`, `roadmap.md`; reconciled existing docs |
 
 ### 🔲 Pending
 
 | Task | Developer | Priority | Notes |
 |------|-----------|----------|-------|
+| Wire Frontend (`LMSContext.tsx`, `AuthFlow.tsx`) to Supabase Auth & Express API | Meshack / Jude | High | **Awaiting Approval Gate** — currently `LMSContext` uses `EMPTY_STATE` + `localStorage` |
 | Add `src/hooks/` custom hooks (extract from components) | Meshack | Medium | `useEnrollmentStats`, `useModuleProgress` |
 | Add Vitest + React Testing Library setup | Meshack | Medium | Unit tests for `src/utils/formatters.ts` |
 | Code-split heavy routes (lazy loading) | Meshack | Low | `AdminDashboard`, `ModuleStudyPlayer` |
-| MongoDB connection & core Mongoose schemas (`TASK-DB-001`) | Titus | High | Align with `src/types/lms.ts` & `docs/Database.md` |
-| Database indexes & relationships (`TASK-DB-002`) | Titus | High | Coordinate interfaces with Jude |
 | Controlled seed & migration scripts (`TASK-DB-003`) | Titus | Medium | Idempotent migrations + verification |
 | Docker containerisation & verification (`TASK-OPS-001`) | Kagiso | Medium | `Dockerfile`, `.dockerignore`, local parity |
 | GitHub Actions CI pipeline (`TASK-OPS-002`) | Kagiso | Medium | `tsc --noEmit`, build, tests, Docker check |
-| Vercel & Render deployment configuration (`TASK-OPS-003`) | Kagiso | Medium | SPA rewrites, env matrix, deploy smoke check |
+| Vercel, Render & Intergrid DNS deployment configuration (`TASK-OPS-003`) | Kagiso | High | `vercel.json`, `package.json` `start` script, `.env.example`, DNS cutover |
 
 ---
 

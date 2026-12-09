@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "dev:backend": "nodemon --watch backend --ext ts --exec tsx backend/server.ts",
+    "start": "tsx backend/server.ts",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
@@ -30,6 +31,7 @@
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
     "vite": "^8.3.0",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
@@ -44,7 +46,6 @@
     "esbuild": "^0.28.2",
     "nodemon": "^3.1.14",
     "tailwindcss": "^4.3.3",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }

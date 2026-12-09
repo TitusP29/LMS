@@ -1,14 +1,14 @@
-import { CertificateModel } from '../models/Certificate.model.ts';
-import { CertificateTemplateModel } from '../models/CertificateTemplate.model.ts';
-import { ChapterNoteModel } from '../models/ChapterNote.model.ts';
-import { CohortModel } from '../models/Cohort.model.ts';
-import { EnrollmentModel } from '../models/Enrollment.model.ts';
-import { FaqModel } from '../models/Faq.model.ts';
-import { ModuleModel } from '../models/Module.model.ts';
-import { NotificationModel } from '../models/Notification.model.ts';
-import { QuizAttemptModel } from '../models/QuizAttempt.model.ts';
-import { ScheduledSessionModel } from '../models/ScheduledSession.model.ts';
-import { UserModel } from '../models/User.model.ts';
+import { CertificateModel } from '../models/Certificate.model.js';
+import { CertificateTemplateModel } from '../models/CertificateTemplate.model.js';
+import { ChapterNoteModel } from '../models/ChapterNote.model.js';
+import { CohortModel } from '../models/Cohort.model.js';
+import { EnrollmentModel } from '../models/Enrollment.model.js';
+import { FaqModel } from '../models/Faq.model.js';
+import { ModuleModel } from '../models/Module.model.js';
+import { NotificationModel } from '../models/Notification.model.js';
+import { QuizAttemptModel } from '../models/QuizAttempt.model.js';
+import { ScheduledSessionModel } from '../models/ScheduledSession.model.js';
+import { UserModel } from '../models/User.model.js';
 
 /**
  * Ensures all MongoDB collection indexes (unique constraints, compound keys,
