@@ -15,8 +15,7 @@ import {
   UserRole,
 } from '../types/lms';
 import { DEFAULT_AVATAR_URL } from '../data/uiConstants';
-import { apiRequest } from '../lib/api';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { apiRequest, getAuthToken, setAuthToken } from '../lib/api';
 
 // NOTE: SEED_STATE (demo data) has been removed — state is now served by the backend API.
 const STORAGE_KEY = 'intergrid_lms_state_v1';
@@ -163,9 +162,7 @@ export const LMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setState((prev) => ({ ...prev, modules: modulesRes.data! }));
     }
 
-    if (!isSupabaseConfigured || !supabase) return;
-    const { data: sessionData } = await supabase.auth.getSession();
-    if (!sessionData.session) return;
+    if (!getAuthToken()) return;
 
     const [meRes, enrRes, notesRes, certRes, faqRes, sessRes, notifRes] = await Promise.all([
       apiRequest<User>('/api/me'),
@@ -203,98 +200,41 @@ export const LMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const currentUser = state.users.find((u) => u.id === state.currentUserId) || null;
 
-  const signUp: LMSContextValue['signUp'] = async ({ name, email, password, role }) => {
+  const signUp: LMSContextValue['signUp'] = async ({ name, email, password }) => {
     const trimmedEmail = email.trim().toLowerCase();
-    if (!name.trim() || !trimmedEmail || password.length < 4) {
-      return { ok: false, error: 'Please complete all fields (password min 4 characters).' };
+    if (!name.trim() || !trimmedEmail || password.length < 6) {
+      return { ok: false, error: 'Please complete all fields (password min 6 characters).' };
     }
 
-    if (isSupabaseConfigured && supabase) {
-      const { error } = await supabase.auth.signUp({
-        email: trimmedEmail,
-        password,
-        options: { data: { name: name.trim(), role } },
-      });
-      if (error) {
-        return { ok: false, error: error.message };
-      }
-      return { ok: true };
+    const res = await apiRequest<{ token: string; user: User }>('/api/auth/signup', {
+      method: 'POST',
+      body: JSON.stringify({ name: name.trim(), email: trimmedEmail, password }),
+    });
+
+    if (!res.success) {
+      return { ok: false, error: res.error || 'Unable to create account.' };
     }
-
-    if (state.users.some((u) => u.email.toLowerCase() === trimmedEmail)) {
-      return { ok: false, error: 'An account with this email already exists.' };
-    }
-    const newUser: User = {
-      id: `user-${Date.now()}`,
-      name: name.trim(),
-      email: trimmedEmail,
-      password,
-      role,
-      headline:
-        role === 'admin'
-          ? 'Curriculum Administrator · Intergrid IT'
-          : 'Systems Engineering Practitioner',
-      avatarUrl: DEFAULT_AVATAR_URL,
-      streakDays: 1,
-      cohortId: state.cohorts[0]?.id,
-      joinedAt: new Date().toISOString().slice(0, 10),
-      weeklyGoalHours: 6,
-      emailDigestEnabled: true,
-      autoAdvanceChapters: true,
-    };
-
-    const welcomeNotif: NotificationItem = {
-      id: `notif-${Date.now()}`,
-      userId: newUser.id,
-      title: 'Workspace Initialized',
-      detail: 'Browse the Intergrid IT catalog to enroll in your first engineering track.',
-      createdAt: new Date().toISOString().slice(0, 10),
-      read: false,
-      targetRoute: '/catalog',
-    };
-
-    setState((prev) => ({
-      ...prev,
-      users: [...prev.users, newUser],
-      notifications: [welcomeNotif, ...prev.notifications],
-    }));
-
     return { ok: true };
   };
 
   const signIn: LMSContextValue['signIn'] = async (email, password) => {
     const trimmedEmail = email.trim().toLowerCase();
+    const res = await apiRequest<{ token: string; user: User }>('/api/auth/signin', {
+      method: 'POST',
+      body: JSON.stringify({ email: trimmedEmail, password }),
+    });
 
-    if (isSupabaseConfigured && supabase) {
-      const { error } = await supabase.auth.signInWithPassword({
-        email: trimmedEmail,
-        password,
-      });
-      if (error) {
-        return { ok: false, error: error.message };
-      }
-      const meRes = await apiRequest<User>('/api/me');
-      if (!meRes.success || !meRes.data) {
-        return { ok: false, error: meRes.error || 'Unable to load user profile from API.' };
-      }
-      await hydrateFromBackend();
-      return { ok: true, user: meRes.data };
+    if (!res.success || !res.data) {
+      return { ok: false, error: res.error || 'Invalid email or password.' };
     }
 
-    const matched = state.users.find(
-      (u) => u.email.toLowerCase() === trimmedEmail && u.password === password
-    );
-    if (!matched) {
-      return { ok: false, error: 'Invalid email or password.' };
-    }
-    setState((prev) => ({ ...prev, currentUserId: matched.id }));
-    return { ok: true, user: matched };
+    setAuthToken(res.data.token);
+    await hydrateFromBackend();
+    return { ok: true, user: res.data.user };
   };
 
   const signOut = () => {
-    if (supabase) {
-      void supabase.auth.signOut();
-    }
+    setAuthToken(null);
     setState((prev) => ({ ...prev, currentUserId: null }));
     navigate('/');
   };

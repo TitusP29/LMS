@@ -13,6 +13,7 @@ import { connectMongoDB } from './config/db.js';
 import { ensureDatabaseIndexes } from './database/ensureIndexes.js';
 import { globalLimiter } from './middleware/rateLimiters.js';
 import { healthRouter } from './routes/health.routes.js';
+import { authRouter } from './routes/auth.routes.js';
 import { meRouter } from './routes/me.routes.js';
 import { modulesRouter } from './routes/modules.routes.js';
 import { enrollmentsRouter } from './routes/enrollments.routes.js';
@@ -54,6 +55,7 @@ app.use(globalLimiter);
 
 // ─── API Routes ────────────────────────────────────────────────────────────────
 app.use('/api/health', healthRouter);
+app.use('/api/auth', authRouter);
 app.use('/api/me', meRouter);
 app.use('/api/modules', modulesRouter);
 app.use('/api/enrollments', enrollmentsRouter);

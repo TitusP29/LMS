@@ -153,3 +153,19 @@ export const AdminEnrollStudentSchema = z.object({
 });
 
 export type AdminEnrollStudentDto = z.infer<typeof AdminEnrollStudentSchema>;
+
+// ─── Authentication ───────────────────────────────────────────────────────────
+export const SignUpSchema = z.object({
+  name: z.string().min(1, 'Name is required').max(120).trim(),
+  email: z.string().email('Valid email is required').toLowerCase().trim(),
+  password: z.string().min(6, 'Password must be at least 6 characters').max(128),
+});
+
+export type SignUpDto = z.infer<typeof SignUpSchema>;
+
+export const SignInSchema = z.object({
+  email: z.string().email('Valid email is required').toLowerCase().trim(),
+  password: z.string().min(1, 'Password is required'),
+});
+
+export type SignInDto = z.infer<typeof SignInSchema>;

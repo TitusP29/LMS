@@ -1,5 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import request from 'supertest';
+import jwt from 'jsonwebtoken';
+
+const TEST_SECRET = 'test-jwt-secret-for-routes';
+process.env.JWT_SECRET = TEST_SECRET;
 
 vi.mock('../config/db.js', () => ({
   connectMongoDB: vi.fn(),
@@ -11,43 +15,14 @@ vi.mock('../config/db.js', () => ({
   })),
 }));
 
-vi.mock('@supabase/supabase-js', () => ({
-  createClient: vi.fn(() => ({
-    auth: {
-      getUser: vi.fn(async (token: string) => {
-        if (token === 'learner-token') {
-          return {
-            data: {
-              user: {
-                id: 'supa-learner-1',
-                email: 'learner@intergrid.io',
-                app_metadata: { role: 'learner' },
-                user_metadata: {},
-              },
-            },
-            error: null,
-          };
-        }
-        if (token === 'admin-token') {
-          return {
-            data: {
-              user: {
-                id: 'supa-admin-1',
-                email: 'admin@intergrid.io',
-                app_metadata: { role: 'admin' },
-                user_metadata: {},
-              },
-            },
-            error: null,
-          };
-        }
-        return { data: { user: null }, error: new Error('Invalid token') };
-      }),
-    },
-  })),
-}));
-
 import { app } from '../server.js';
+
+process.env.JWT_SECRET = TEST_SECRET;
+
+const learnerToken = jwt.sign(
+  { sub: 'mongo-learner-1', email: 'learner@intergrid.io', role: 'learner' },
+  TEST_SECRET
+);
 
 describe('Express API Integration', () => {
   beforeEach(() => {
@@ -80,7 +55,7 @@ describe('Express API Integration', () => {
   it('GET /api/admin/analytics rejects learner role with 403', async () => {
     const res = await request(app)
       .get('/api/admin/analytics')
-      .set('Authorization', 'Bearer learner-token');
+      .set('Authorization', `Bearer ${learnerToken}`);
     expect(res.status).toBe(403);
     expect(res.body.success).toBe(false);
   });
@@ -88,7 +63,7 @@ describe('Express API Integration', () => {
   it('POST /api/enrollments rejects invalid payload with 422', async () => {
     const res = await request(app)
       .post('/api/enrollments')
-      .set('Authorization', 'Bearer learner-token')
+      .set('Authorization', `Bearer ${learnerToken}`)
       .send({ moduleId: '' });
     expect(res.status).toBe(422);
     expect(res.body.error).toBe('Validation failed.');

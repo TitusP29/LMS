@@ -1,63 +1,30 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
+import jwt from 'jsonwebtoken';
 import { requireAuth, requireRole } from '../middleware/auth.js';
-import { createError } from '../middleware/errorHandler.js';
 
-// Mock the Supabase client used by the auth middleware
-vi.mock('@supabase/supabase-js', () => ({
-  createClient: vi.fn(() => ({
-    auth: {
-      getUser: vi.fn(async (token: string) => {
-        if (token === 'valid-learner-token') {
-          return {
-            data: {
-              user: {
-                id: 'supabase-uid-1',
-                email: 'learner@example.com',
-                app_metadata: { role: 'learner' },
-                user_metadata: {},
-              },
-            },
-            error: null,
-          };
-        }
-        if (token === 'valid-admin-token') {
-          return {
-            data: {
-              user: {
-                id: 'supabase-uid-2',
-                email: 'admin@example.com',
-                app_metadata: { role: 'admin' },
-                user_metadata: {},
-              },
-            },
-            error: null,
-          };
-        }
-        return { data: { user: null }, error: new Error('Invalid token') };
-      }),
-    },
-  })),
-}));
+const TEST_SECRET = 'test-jwt-secret-for-vitest';
 
 function makeReq(headers: Record<string, string> = {}, user?: unknown): Request {
-  const req = { headers, user } as unknown as Request;
-  return req;
+  return { headers, user } as unknown as Request;
 }
 
 describe('requireAuth middleware', () => {
   beforeEach(() => {
-    process.env.SUPABASE_URL = 'https://test.supabase.co';
-    process.env.SUPABASE_ANON_KEY = 'test-anon-key';
+    process.env.JWT_SECRET = TEST_SECRET;
   });
 
   it('passes for a valid learner token and attaches req.user', async () => {
-    const req = makeReq({ authorization: 'Bearer valid-learner-token' });
+    const token = jwt.sign(
+      { sub: 'mongo-uid-1', email: 'learner@example.com', role: 'learner' },
+      TEST_SECRET
+    );
+    const req = makeReq({ authorization: `Bearer ${token}` });
     const next = vi.fn();
     await requireAuth(req, {} as Response, next);
     expect(next).toHaveBeenCalledWith();
     expect(req.user).toEqual({
-      sub: 'supabase-uid-1',
+      sub: 'mongo-uid-1',
       email: 'learner@example.com',
       role: 'learner',
     });
