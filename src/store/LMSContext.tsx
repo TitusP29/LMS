@@ -15,6 +15,8 @@ import {
   UserRole,
 } from '../types/lms';
 import { DEFAULT_AVATAR_URL } from '../data/uiConstants';
+import { apiRequest } from '../lib/api';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 // NOTE: SEED_STATE (demo data) has been removed — state is now served by the backend API.
 const STORAGE_KEY = 'intergrid_lms_state_v1';
@@ -47,8 +49,11 @@ interface LMSContextValue {
     email: string;
     password: string;
     role: UserRole;
-  }) => { ok: boolean; error?: string };
-  signIn: (email: string, password: string) => { ok: boolean; user?: User; error?: string };
+  }) => Promise<{ ok: boolean; error?: string }>;
+  signIn: (
+    email: string,
+    password: string
+  ) => Promise<{ ok: boolean; user?: User; error?: string }>;
   signOut: () => void;
   enrollInModule: (moduleId: string, targetUserId?: string, cohortId?: string) => void;
   toggleChapterComplete: (moduleId: string, chapterId: string) => void;
@@ -152,13 +157,70 @@ export const LMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
+  const hydrateFromBackend = useCallback(async () => {
+    const modulesRes = await apiRequest<Module[]>('/api/modules');
+    if (modulesRes.success && Array.isArray(modulesRes.data)) {
+      setState((prev) => ({ ...prev, modules: modulesRes.data! }));
+    }
+
+    if (!isSupabaseConfigured || !supabase) return;
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) return;
+
+    const [meRes, enrRes, notesRes, certRes, faqRes, sessRes, notifRes] = await Promise.all([
+      apiRequest<User>('/api/me'),
+      apiRequest<Enrollment[]>('/api/enrollments'),
+      apiRequest<LMSState['notes']>('/api/notes'),
+      apiRequest<Certificate[]>('/api/certificates'),
+      apiRequest<FAQItem[]>('/api/faqs'),
+      apiRequest<ScheduledSession[]>('/api/sessions'),
+      apiRequest<NotificationItem[]>('/api/notifications'),
+    ]);
+
+    if (meRes.success && meRes.data) {
+      const me = meRes.data;
+      setState((prev) => ({
+        ...prev,
+        currentUserId: me.id,
+        users: prev.users.some((u) => u.id === me.id)
+          ? prev.users.map((u) => (u.id === me.id ? me : u))
+          : [...prev.users, me],
+        enrollments: enrRes.success && Array.isArray(enrRes.data) ? enrRes.data : prev.enrollments,
+        notes: notesRes.success && Array.isArray(notesRes.data) ? notesRes.data : prev.notes,
+        certificates: certRes.success && Array.isArray(certRes.data) ? certRes.data : prev.certificates,
+        faqs: faqRes.success && Array.isArray(faqRes.data) ? faqRes.data : prev.faqs,
+        scheduledSessions:
+          sessRes.success && Array.isArray(sessRes.data) ? sessRes.data : prev.scheduledSessions,
+        notifications:
+          notifRes.success && Array.isArray(notifRes.data) ? notifRes.data : prev.notifications,
+      }));
+    }
+  }, []);
+
+  useEffect(() => {
+    void hydrateFromBackend();
+  }, [hydrateFromBackend]);
+
   const currentUser = state.users.find((u) => u.id === state.currentUserId) || null;
 
-  const signUp: LMSContextValue['signUp'] = ({ name, email, password, role }) => {
+  const signUp: LMSContextValue['signUp'] = async ({ name, email, password, role }) => {
     const trimmedEmail = email.trim().toLowerCase();
     if (!name.trim() || !trimmedEmail || password.length < 4) {
       return { ok: false, error: 'Please complete all fields (password min 4 characters).' };
     }
+
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase.auth.signUp({
+        email: trimmedEmail,
+        password,
+        options: { data: { name: name.trim(), role } },
+      });
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+      return { ok: true };
+    }
+
     if (state.users.some((u) => u.email.toLowerCase() === trimmedEmail)) {
       return { ok: false, error: 'An account with this email already exists.' };
     }
@@ -200,19 +262,39 @@ export const LMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { ok: true };
   };
 
-  const signIn: LMSContextValue['signIn'] = (email, password) => {
+  const signIn: LMSContextValue['signIn'] = async (email, password) => {
     const trimmedEmail = email.trim().toLowerCase();
+
+    if (isSupabaseConfigured && supabase) {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: trimmedEmail,
+        password,
+      });
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+      const meRes = await apiRequest<User>('/api/me');
+      if (!meRes.success || !meRes.data) {
+        return { ok: false, error: meRes.error || 'Unable to load user profile from API.' };
+      }
+      await hydrateFromBackend();
+      return { ok: true, user: meRes.data };
+    }
+
     const matched = state.users.find(
       (u) => u.email.toLowerCase() === trimmedEmail && u.password === password
     );
     if (!matched) {
-      return { ok: false, error: 'Invalid email or password. Try one of the demo accounts below.' };
+      return { ok: false, error: 'Invalid email or password.' };
     }
     setState((prev) => ({ ...prev, currentUserId: matched.id }));
     return { ok: true, user: matched };
   };
 
   const signOut = () => {
+    if (supabase) {
+      void supabase.auth.signOut();
+    }
     setState((prev) => ({ ...prev, currentUserId: null }));
     navigate('/');
   };

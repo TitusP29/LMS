@@ -22,10 +22,10 @@ export const AuthFlow: React.FC<AuthFlowProps> = ({ mode }) => {
     return params.get('created') === '1';
   });
 
-  const handleSignUpSubmit = (e: React.FormEvent) => {
+  const handleSignUpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    const res = signUp({ name, email, password, role: 'learner' });
+    const res = await signUp({ name, email, password, role: 'learner' });
     if (!res.ok) {
       setError(res.error || 'Unable to create account.');
       return;
@@ -35,10 +35,10 @@ export const AuthFlow: React.FC<AuthFlowProps> = ({ mode }) => {
     navigate('/signin?created=1');
   };
 
-  const handleSignInSubmit = (e: React.FormEvent) => {
+  const handleSignInSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    const res = signIn(email, password);
+    const res = await signIn(email, password);
     if (!res.ok || !res.user) {
       setError(res.error || 'Authentication failed.');
       return;
