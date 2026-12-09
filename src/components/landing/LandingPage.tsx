@@ -251,7 +251,7 @@ export const LandingPage: React.FC = () => {
                 Attendance Certificates
               </h3>
               <p className="mt-2 text-[14px] leading-[1.6] text-[#71717A]">
-                Printable monochrome credentials issued automatically with unique verification IDs on completion.
+                Printable credentials issued automatically with unique verification IDs on completion.
               </p>
             </div>
           </div>
@@ -359,8 +359,14 @@ export const LandingPage: React.FC = () => {
       <footer className="py-10 bg-[#FAFAFA]">
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <BrandMark theme="light" size="sm" />
-          <div className="text-[13px] text-[#71717A]">
-            Intergrid IT Learning Management System 
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-5 text-[13px] text-[#71717A]">
+            <span>Intergrid IT Learning Management System</span>
+            <a
+              href="tel:+27112514310"
+              className="font-mono text-[#09090B] hover:underline"
+            >
+              Support: 011 251 4310
+            </a>
           </div>
           <div className="flex items-center gap-5 text-[13px] text-[#71717A]">
             <button

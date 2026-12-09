@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Award, CheckCircle2, Clock, Flame, ShieldCheck, Trophy } from 'lucide-react';
+import { Award, CheckCircle2, Clock, Flame, ShieldCheck, Trophy, Upload, X } from 'lucide-react';
 import { useLMS } from '../../store/LMSContext';
 import { Certificate } from '../../types/lms';
 import { formatMinutes, getInitials } from '../../utils/formatters';
@@ -20,9 +20,30 @@ export const LearnerProfile: React.FC = () => {
   const [autoAdvanceChapters, setAutoAdvanceChapters] = useState(
     currentUser?.autoAdvanceChapters ?? true
   );
-  const [newPassword, setNewPassword] = useState('');
+  const [photoError, setPhotoError] = useState('');
   const [savedAck, setSavedAck] = useState(false);
   const [activeCert, setActiveCert] = useState<Certificate | null>(null);
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPhotoError('');
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setPhotoError('Please select a valid image file (PNG, JPG, WebP).');
+      return;
+    }
+    if (file.size > 1.5 * 1024 * 1024) {
+      setPhotoError('Image must be 1.5 MB or smaller.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setAvatarUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
 
   const stats = useMemo(() => {
     if (!currentUser) {
@@ -96,9 +117,7 @@ export const LearnerProfile: React.FC = () => {
       weeklyGoalHours,
       emailDigestEnabled,
       autoAdvanceChapters,
-      newPassword: newPassword.trim() || undefined,
     });
-    setNewPassword('');
     setSavedAck(true);
     window.setTimeout(() => setSavedAck(false), 3000);
   };
@@ -289,30 +308,58 @@ export const LearnerProfile: React.FC = () => {
             />
           </div>
 
-          <div>
-            <label className="block text-[12px] font-medium text-[#09090B] mb-1.5">
-              Avatar Image URL
+          <div className="md:col-span-2">
+            <label className="block text-[12px] font-medium text-[#09090B] mb-2">
+              Profile Photo
             </label>
-            <input
-              type="text"
-              value={avatarUrl}
-              onChange={(e) => setAvatarUrl(e.target.value)}
-              placeholder="/src/assets/images/..."
-              className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[13px] focus:outline-none focus:border-[#09090B]"
-            />
-          </div>
-
-          <div>
-            <label className="block text-[12px] font-medium text-[#09090B] mb-1.5">
-              Update Password (optional)
-            </label>
-            <input
-              type="password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="Leave blank to keep current password"
-              className="w-full px-3.5 py-2.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[13px] focus:outline-none focus:border-[#09090B]"
-            />
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-[8px] border border-[#E4E4E7] bg-[#FAFAFA]">
+              {avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt="Profile preview"
+                  referrerPolicy="no-referrer"
+                  className="w-14 h-14 rounded-[8px] object-cover border border-[#E4E4E7] shrink-0"
+                />
+              ) : (
+                <div className="w-14 h-14 rounded-[8px] bg-[#09090B] text-white font-mono text-[16px] font-semibold flex items-center justify-center shrink-0">
+                  {getInitials(name || 'IG')}
+                </div>
+              )}
+              <div className="flex-1 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-[#09090B] hover:bg-[#18181B] text-white text-[12px] font-medium cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>Upload Photo</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePhotoUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  {avatarUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setAvatarUrl('')}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] border border-[#E4E4E7] bg-white text-[12px] text-[#71717A] hover:text-[#09090B]"
+                    >
+                      <X className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      <span>Remove</span>
+                    </button>
+                  )}
+                </div>
+                <input
+                  type="text"
+                  value={avatarUrl.startsWith('data:') ? '' : avatarUrl}
+                  onChange={(e) => setAvatarUrl(e.target.value)}
+                  placeholder="Or paste an image URL (https://...)"
+                  className="w-full px-3 py-2 rounded-[6px] border border-[#E4E4E7] bg-white text-[12px] focus:outline-none focus:border-[#09090B]"
+                />
+                {photoError && (
+                  <p className="text-[12px] text-red-600">{photoError}</p>
+                )}
+              </div>
+            </div>
           </div>
 
           <div>

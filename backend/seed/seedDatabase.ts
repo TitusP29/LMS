@@ -181,6 +181,149 @@ export async function seedMongoDatabase(): Promise<{
         },
       ],
     },
+    {
+      code: 'SEC-101',
+      title: 'Enterprise Cybersecurity & Zero-Trust',
+      category: 'Cybersecurity',
+      difficulty: 'Intermediate',
+      status: 'Published',
+      instructor: 'Claire Ndlovu',
+      description:
+        'Implement JWT authentication, role-based access control, bcrypt credential hashing, and API rate limiting.',
+      outcomes: [
+        'Enforce least-privilege RBAC across REST endpoints',
+        'Protect APIs against brute-force and injection attacks',
+      ],
+      chapters: [
+        {
+          externalId: 'sec-101-ch1',
+          order: 1,
+          title: 'Identity, JWTs & RBAC Boundaries',
+          durationMinutes: 25,
+          summary: 'Verifying stateless Bearer tokens and separating learner vs admin privileges.',
+          sections: [
+            {
+              heading: 'Stateless Token Verification',
+              body: 'Sign short-lived JWTs with a server-side secret and validate role claims on every protected route.',
+            },
+          ],
+          keyTakeaways: [
+            'Never trust client-supplied role claims without signature verification',
+            'Hash passwords with bcrypt before storing in MongoDB',
+          ],
+          studyMaterials: [],
+        },
+      ],
+      additionalMaterials: [],
+      quizPassingScore: 70,
+      quiz: [
+        {
+          externalId: 'sec-101-q1',
+          prompt: 'Which HTTP status code should be returned when a learner accesses an admin-only route?',
+          options: ['401', '403', '404'],
+          correctIndex: 1,
+          explanation: '403 Forbidden indicates the user is authenticated but lacks the required role.',
+        },
+      ],
+    },
+    {
+      code: 'DATA-101',
+      title: 'Data Architecture & MongoDB Modeling',
+      category: 'Data Architecture',
+      difficulty: 'Foundational',
+      status: 'Published',
+      instructor: 'Titus Phiri',
+      description:
+        'Design document schemas, embedded subdocuments, compound unique indexes, and idempotent migrations in MongoDB Atlas.',
+      outcomes: [
+        'Choose between embedding and referencing in document databases',
+        'Prevent duplicate enrollments and notes with compound unique indexes',
+      ],
+      chapters: [
+        {
+          externalId: 'data-101-ch1',
+          order: 1,
+          title: 'Document Modeling & Indexing',
+          durationMinutes: 30,
+          summary: 'Structuring Mongoose schemas for high-read LMS workloads.',
+          sections: [
+            {
+              heading: 'Embedding vs Referencing',
+              body: 'Embed bounded child arrays like chapters inside modules, while keeping unbounded user activity like enrollments and quiz attempts in separate collections.',
+            },
+          ],
+          keyTakeaways: [
+            'Use compound unique indexes on (userId, moduleId) for enrollments',
+            'Keep migration scripts idempotent using upsert + $setOnInsert',
+          ],
+          studyMaterials: [],
+        },
+      ],
+      additionalMaterials: [],
+      quizPassingScore: 70,
+      quiz: [
+        {
+          externalId: 'data-101-q1',
+          prompt: 'Why should enrollments be stored in their own collection rather than embedded inside users?',
+          options: [
+            'MongoDB does not support arrays',
+            'Unbounded growth and independent querying across cohorts and modules',
+            'It disables indexing',
+          ],
+          correctIndex: 1,
+          explanation: 'Separate collections allow efficient indexing by both userId and moduleId.',
+        },
+      ],
+    },
+    {
+      code: 'DEVOPS-201',
+      title: 'CI/CD Pipelines, Docker & Observability',
+      category: 'Cloud & DevOps',
+      difficulty: 'Advanced',
+      status: 'Published',
+      instructor: 'Kagiso Molefe',
+      description:
+        'Automate TypeScript checks, Vitest suites, multi-stage Docker builds, and zero-downtime cloud deployments.',
+      outcomes: [
+        'Build lean multi-stage Docker images without leaking secrets',
+        'Configure automated health checks and rollback procedures',
+      ],
+      chapters: [
+        {
+          externalId: 'devops-201-ch1',
+          order: 1,
+          title: 'Automated Verification & Rollbacks',
+          durationMinutes: 30,
+          summary: 'Gating production deploys with type checks, unit tests, and health probes.',
+          sections: [
+            {
+              heading: 'Continuous Verification',
+              body: 'Run tsc --noEmit, backend Vitest suites, and vite build on every pull request before promoting to production.',
+            },
+          ],
+          keyTakeaways: [
+            'Never bake .env files into container images',
+            'Always configure a /api/health probe on Render',
+          ],
+          studyMaterials: [],
+        },
+      ],
+      additionalMaterials: [],
+      quizPassingScore: 75,
+      quiz: [
+        {
+          externalId: 'devops-201-q1',
+          prompt: 'Where should production secrets like MONGODB_URI and JWT_SECRET be stored?',
+          options: [
+            'In Dockerfile ENV instructions',
+            'In the hosting platform environment dashboard (Render)',
+            'In vite.config.ts',
+          ],
+          correctIndex: 1,
+          explanation: 'Secrets must be injected at runtime via the host environment dashboard.',
+        },
+      ],
+    },
   ];
 
   for (const mod of starterModules) {

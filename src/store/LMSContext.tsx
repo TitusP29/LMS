@@ -526,29 +526,39 @@ export const LMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const updateProfile: LMSContextValue['updateProfile'] = (updates) => {
     if (!state.currentUserId) return;
     const uid = state.currentUserId;
+    const payload = {
+      name: updates.name.trim(),
+      headline: updates.headline.trim(),
+      avatarUrl: updates.avatarUrl.trim(),
+      weeklyGoalHours: updates.weeklyGoalHours,
+      emailDigestEnabled: updates.emailDigestEnabled,
+      autoAdvanceChapters: updates.autoAdvanceChapters,
+    };
     setState((prev) => ({
       ...prev,
       users: prev.users.map((u) =>
         u.id === uid
           ? {
               ...u,
-              name: updates.name.trim() || u.name,
-              headline: updates.headline.trim(),
-              avatarUrl: updates.avatarUrl.trim(),
-              weeklyGoalHours: updates.weeklyGoalHours,
-              emailDigestEnabled: updates.emailDigestEnabled,
+              name: payload.name || u.name,
+              headline: payload.headline,
+              avatarUrl: payload.avatarUrl,
+              weeklyGoalHours: payload.weeklyGoalHours,
+              emailDigestEnabled: payload.emailDigestEnabled,
               autoAdvanceChapters:
-                updates.autoAdvanceChapters !== undefined
-                  ? updates.autoAdvanceChapters
+                payload.autoAdvanceChapters !== undefined
+                  ? payload.autoAdvanceChapters
                   : u.autoAdvanceChapters,
-              password:
-                updates.newPassword && updates.newPassword.length >= 4
-                  ? updates.newPassword
-                  : u.password,
             }
           : u
       ),
     }));
+    if (getAuthToken()) {
+      void apiRequest('/api/me', {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      });
+    }
   };
 
   const addScheduledSession: LMSContextValue['addScheduledSession'] = (session) => {

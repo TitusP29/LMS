@@ -11,6 +11,7 @@ import {
   Menu,
   MessageSquare,
   Search,
+  Upload,
   UserCheck,
   UserPlus,
   Users,
@@ -810,6 +811,52 @@ export const AdminDashboard: React.FC = () => {
                     placeholder="e.g., Production Verification Checklist"
                     className="w-full px-3 py-2 rounded-[6px] border border-[#E4E4E7] bg-white text-[13px]"
                   />
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-medium text-[#09090B] mb-1.5">
+                    Attach File or Picture (optional, max 1.5 MB)
+                  </label>
+                  <div className="flex flex-wrap items-center gap-3 p-3 rounded-[6px] border border-dashed border-[#E4E4E7] bg-[#FAFAFA]">
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] bg-white border border-[#E4E4E7] hover:border-[#09090B] text-[12px] font-medium text-[#09090B] cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      <span>Choose File / Image</span>
+                      <input
+                        type="file"
+                        accept="image/*,.pdf,.txt,.md,.doc,.docx"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          if (file.size > 1.5 * 1024 * 1024) {
+                            setSmFeedback('Attachment must be 1.5 MB or smaller.');
+                            return;
+                          }
+                          if (!smTitle.trim()) {
+                            setSmTitle(file.name);
+                          }
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            if (typeof reader.result === 'string') {
+                              setSmContent(reader.result);
+                              setSmFeedback(`Attached: ${file.name}`);
+                            }
+                          };
+                          reader.readAsDataURL(file);
+                        }}
+                      />
+                    </label>
+                    {smContent.startsWith('data:image/') && (
+                      <img
+                        src={smContent}
+                        alt="Attachment preview"
+                        className="h-12 w-12 rounded-[4px] object-cover border border-[#E4E4E7]"
+                      />
+                    )}
+                    <span className="text-[12px] text-[#71717A]">
+                      Supports PNG, JPG, PDF, Markdown, or paste text/URL below.
+                    </span>
+                  </div>
                 </div>
 
                 <div>

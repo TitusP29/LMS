@@ -55,19 +55,25 @@ export async function apiRequest<T>(
       ...options,
       headers,
     });
-    const payload = (await res.json()) as ApiResponse<T>;
+    const contentType = res.headers.get('content-type') || '';
+    const payload = contentType.includes('application/json')
+      ? ((await res.json()) as ApiResponse<T>)
+      : ({ success: false, error: `Server returned an unexpected response (${res.status}).` } as ApiResponse<T>);
+
     if (!res.ok) {
       if (res.status === 401 && token) {
         setAuthToken(null);
       }
       return {
         success: false,
-        error: payload.error || `Request failed with status ${res.status}`,
+        error: payload.error || `Request failed (${res.status}). Please try again.`,
       };
     }
     return payload;
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Network error';
-    return { success: false, error: message };
+  } catch {
+    return {
+      success: false,
+      error: 'Unable to reach the server. Please check your connection and try again.',
+    };
   }
 }
