@@ -286,7 +286,7 @@ export const LandingPage: React.FC = () => {
                 onClick={() => navigate('/signin')}
                 className="px-4 py-2.5 rounded-[6px] border border-white/20 text-white hover:bg-white/10 text-[14px] font-medium transition-colors whitespace-nowrap shrink-0"
               >
-                Sign In to Demo
+                Sign In to Account
               </button>
             </div>
           </div>
@@ -360,7 +360,7 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-[1320px] mx-auto px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <BrandMark theme="light" size="sm" />
           <div className="text-[13px] text-[#71717A]">
-            Intergrid IT Learning Management System · Monochrome Swiss Edition
+            Intergrid IT Learning Management System 
           </div>
           <div className="flex items-center gap-5 text-[13px] text-[#71717A]">
             <button
